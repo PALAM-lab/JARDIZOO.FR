@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARDIZOO - Votre Animalerie et Jardinerie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fdee;
+            color: #333;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center">
+
+    <!-- Header -->
+    <header class="w-full bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-3xl font-bold text-[#2a8738]">JARDIZOO</div>
+            <nav class="flex space-x-4">
+                <a href="#accueil" class="text-gray-600 hover:text-[#2a8738] transition-colors duration-300">Accueil</a>
+                <a href="#animalerie" class="text-gray-600 hover:text-[#2a8738] transition-colors duration-300">Animalerie</a>
+                <a href="#jardinerie" class="text-gray-600 hover:text-[#2a8738] transition-colors duration-300">Jardinerie</a>
+                <a href="#contact" class="text-gray-600 hover:text-[#2a8738] transition-colors duration-300">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6 mt-8 space-y-12">
+
+        <!-- Section Accueil -->
+        <section id="accueil" class="bg-white rounded-2xl shadow-lg p-8 flex flex-col md:flex-row items-center justify-between">
+            <div class="text-center md:text-left mb-6 md:mb-0 md:mr-8">
+                <h1 class="text-5xl font-extrabold text-[#2a8738] leading-tight">Bienvenue chez JARDIZOO !</h1>
+                <p class="mt-4 text-xl text-gray-700">Votre destination unique pour le monde animal et le monde végétal.</p>
+                <a href="#animalerie" class="mt-6 inline-block bg-[#4CAF50] text-white px-8 py-3 rounded-full font-semibold shadow-md hover:bg-[#388E3C] transition-colors duration-300">Découvrez nos animaux</a>
+            </div>
+            <div class="w-full md:w-1/2 flex justify-center items-center">
+                <img src="https://placehold.co/500x300/e0f7e0/1a4a1a?text=Animaux+et+Plantes" alt="Image d'animaux et de plantes" class="rounded-xl shadow-lg w-full h-auto">
+            </div>
+        </section>
+
+        <!-- Section Animalerie -->
+        <section id="animalerie" class="bg-white rounded-2xl shadow-lg p-8">
+            <h2 class="text-4xl font-bold text-center text-[#2a8738]">Animalerie</h2>
+            <p class="text-center text-lg text-gray-600 mt-2 mb-8">Tout pour le bonheur de vos compagnons à quatre pattes (et plus !).</p>
+            <div id="animalerie-content" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div onclick="showSubCategories('animal-chiens-chats')" class="cursor-pointer bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://placehold.co/400x250/dcf7dc/1c521c?text=Chiens+et+Chats" alt="Chiens et Chats" class="rounded-xl mb-4 w-full">
+                    <h3 class="text-2xl font-bold text-gray-800">Chiens & Chats</h3>
+                    <p class="mt-2 text-gray-600">Alimentation, jouets, accessoires et produits de soin pour vos fidèles amis.</p>
+                </div>
+                <!-- Card 2 -->
+                <div onclick="showSubCategories('animal-rongeurs-oiseaux')" class="cursor-pointer bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://placehold.co/400x250/dcf7dc/1c521c?text=Rongeurs+et+Oiseaux" alt="Rongeurs et Oiseaux" class="rounded-xl mb-4 w-full">
+                    <h3 class="text-2xl font-bold text-gray-800">Rongeurs & Oiseaux</h3>
+                    <p class="mt-2 text-gray-600">Cages, graines, litières et tous les accessoires pour ces petits compagnons.</p>
+                </div>
+                <!-- Card 3 -->
+                <div onclick="showSubCategories('animal-aquariophilie')" class="cursor-pointer bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://placehold.co/400x250/dcf7dc/1c521c?text=Aquariophilie" alt="Aquariophilie" class="rounded-xl mb-4 w-full">
+                    <h3 class="text-2xl font-bold text-gray-800">Aquariophilie</h3>
+                    <p class="mt-2 text-gray-600">Tout pour les aquariums : poissons, décorations, filtres et nourriture.</p>
+                </div>
+                <!-- Card 4 - Reptiles -->
+                <div onclick="showSubCategories('animal-reptiles')" class="cursor-pointer bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://placehold.co/400x250/dcf7dc/1c521c?text=Reptiles" alt="Reptiles" class="rounded-xl mb-4 w-full">
+                    <h3 class="text-2xl font-bold text-gray-800">Reptiles</h3>
+                    <p class="mt-2 text-gray-600">Terrariums, éclairage, chauffage et alimentation pour vos reptiles et amphibiens.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Jardinerie -->
+        <section id="jardinerie" class="bg-white rounded-2xl shadow-lg p-8">
+            <h2 class="text-4xl font-bold text-center text-[#2a8738]">Jardinerie</h2>
+            <p class="text-center text-lg text-gray-600 mt-2 mb-8">Transformez votre espace vert en un véritable paradis !</p>
+            <div id="jardinerie-content" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div onclick="showSubCategories('jardin-plantes-interieur')" class="cursor-pointer bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://placehold.co/400x250/dcf7dc/1c521c?text=Plantes+d'intérieur" alt="Plantes d'intérieur" class="rounded-xl mb-4 w-full">
+                    <h3 class="text-2xl font-bold text-gray-800">Plantes d'intérieur</h3>
+                    <p class="mt-2 text-gray-600">Une grande sélection de plantes pour apporter de la vie à votre maison.</p>
+                </div>
+                <!-- Card 2 -->
+                <div onclick="showSubCategories('jardin-outils-terreau')" class="cursor-pointer bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://placehold.co/400x250/dcf7dc/1c521c?text=Outils+et+Terreau" alt="Outils et Terreau" class="rounded-xl mb-4 w-full">
+                    <h3 class="text-2xl font-bold text-gray-800">Outils & Terreau</h3>
+                    <p class="mt-2 text-gray-600">Tout l'équipement nécessaire pour entretenir votre jardin.</p>
+                </div>
+                <!-- Card 3 -->
+                <div onclick="showSubCategories('jardin-decoration')" class="cursor-pointer bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://placehold.co/400x250/dcf7dc/1c521c?text=Décoration+de+jardin" alt="Décoration de jardin" class="rounded-xl mb-4 w-full">
+                    <h3 class="text-2xl font-bold text-gray-800">Décoration de jardin</h3>
+                    <p class="mt-2 text-gray-600">Des idées pour rendre votre jardin unique et accueillant.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Contact -->
+        <section id="contact" class="bg-white rounded-2xl shadow-lg p-8 text-center">
+            <h2 class="text-4xl font-bold text-[#2a8738]">Contactez-nous</h2>
+            <p class="mt-4 text-lg text-gray-600">N'hésitez pas à nous rendre visite ou à nous contacter pour toute question !</p>
+            <div class="mt-6 text-gray-700">
+                <p><strong>Adresse :</strong> 1 bis rue du maréchal joffre, 59552 à lambres lez douai</p>
+                <p class="mt-2"><strong>Téléphone :</strong> 03 27 08 80 30</p>
+                <p class="mt-2"><strong>Email :</strong> contact@jardizoo.fr</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-[#3d7f45] text-white py-6 mt-12 text-center">
+        <p>&copy; 2025 JARDIZOO. Tous droits réservés.</p>
+    </footer>
+
+    <!-- Sub-categories Modal -->
+    <div id="sub-categories-modal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="sub-categories-title" class="text-3xl font-bold text-[#2a8738]"></h3>
+                <button onclick="hideSubCategories()" class="text-gray-500 hover:text-gray-800 text-3xl font-bold">&times;</button>
+            </div>
+            <div id="sub-categories-content" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal and Button -->
+    <button id="open-chat-btn" class="fixed bottom-6 right-6 bg-[#4CAF50] text-white p-4 rounded-full shadow-lg hover:bg-[#388E3C] transition-colors duration-300 z-50">
+        Conseils d'expert ✨
+    </button>
+
+    <div id="chat-modal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl flex flex-col max-w-md w-full max-h-[90vh] animate-fade-in">
+            <!-- Chat Header -->
+            <div class="p-4 bg-[#2a8738] text-white rounded-t-xl flex justify-between items-center">
+                <h3 class="text-xl font-bold">Conseils d'expert ✨</h3>
+                <button id="close-chat-btn" class="text-white text-3xl font-bold hover:text-gray-200">&times;</button>
+            </div>
+            <!-- Chat Body -->
+            <div id="chat-history" class="p-4 flex-grow overflow-y-auto space-y-4">
+                <div class="flex justify-start">
+                    <div class="bg-gray-200 text-gray-800 p-3 rounded-xl max-w-xs">
+                        Bonjour ! Je suis l'assistant JARDIZOO. Comment puis-je vous aider aujourd'hui ?
+                    </div>
+                </div>
+            </div>
+            <!-- Chat Input -->
+            <div class="p-4 border-t border-gray-200 flex">
+                <input type="text" id="chat-input" placeholder="Posez votre question..." class="flex-grow p-2 rounded-l-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#2a8738]">
+                <button id="chat-send-btn" class="bg-[#2a8738] text-white px-4 py-2 rounded-r-lg font-semibold hover:bg-[#1e6027] transition-colors duration-300">Envoyer</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const subCategories = {
+            'animal-chiens-chats': {
+                title: 'Chiens & Chats',
+                products: [
+                    { name: 'Croquettes Premium Chien', description: 'Sac de 10 kg, riche en protéines et vitamines.', price: '45,99 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Croquettes+chien' },
+                    { name: 'Pâtée Gourmande Chat', description: 'Boîte de 6 unités saveur saumon.', price: '8,50 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=P%C3%A2t%C3%A9e+chat' },
+                    { name: 'Arbre à chat XXL', description: 'Arbre à chat avec griffoir, niches et jouets.', price: '129,00 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Arbre+%C3%A0+chat' },
+                    { name: 'Collier anti-puces chien', description: 'Protection longue durée contre les parasites.', price: '15,20 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Collier+chien' },
+                    { name: 'Manteau imperméable pour chien', description: 'Manteau de pluie pour chien, tailles S à XL.', price: '25,99 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Manteau+chien' },
+                    { name: 'Litière agglomérante chat', description: 'Litière ultra-absorbante à agglomération rapide.', price: '11,40 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Liti%C3%A8re+chat' },
+                    { name: 'Brosse de toilettage double face', description: 'Pour démêler et lustrer le pelage.', price: '9,95 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Brosse+toilettage' }
+                ]
+            },
+            'animal-rongeurs-oiseaux': {
+                title: 'Rongeurs & Oiseaux',
+                products: [
+                    { name: 'Aliment complet pour rongeurs', description: 'Mélange de graines et de céréales pour une alimentation équilibrée.', price: '9,90 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Nourriture+rongeurs' },
+                    { name: 'Mélange exotique pour oiseaux', description: 'Idéal pour perruches et canaris.', price: '7,45 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=M%C3%A9lange+oiseaux' },
+                    { name: 'Cage de transport petit animal', description: 'Cage sécurisée avec poignée, pour souris, hamsters ou furets.', price: '25,00 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Cage+de+transport' },
+                    { name: 'Bloc minéral pour rongeur', description: 'Apport essentiel en minéraux pour l\'usure des dents.', price: '3,50 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Bloc+min%C3%A9ral' },
+                    { name: 'Volière d\'intérieur', description: 'Grande volière avec perchoirs et gamelles.', price: '85,00 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Voli%C3%A8re' },
+                    { name: 'Jouet pour perroquet', description: 'Jouet à mâcher en bois naturel et corde.', price: '14,00 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Jouet+perroquet' }
+                ]
+            },
+            'animal-aquariophilie': {
+                title: 'Aquariophilie',
+                products: [
+                    { name: 'Aquarium 20L Nano', description: 'Kit complet avec filtre et éclairage LED.', price: '59,99 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Aquarium' },
+                    { name: 'Plante d\'aquarium naturelle', description: 'Plante décorative facile à entretenir.', price: '6,50 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Plante+aquarium' },
+                    { name: 'Nourriture en flocons poissons', description: 'Alimentation quotidienne pour poissons tropicaux.', price: '4,90 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Nourriture+poissons' },
+                    { name: 'Épuisette pour poissons', description: 'Filet fin pour attraper les poissons sans les blesser.', price: '3,50 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=%C3%89puisette' },
+                    { name: 'Chauffage d\'aquarium 50W', description: 'Maintient une température stable pour les poissons tropicaux.', price: '19,99 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Chauffage+aquarium' },
+                    { name: 'Décoration de château', description: 'Ornement de château en résine pour aquarium.', price: '25,00 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Ch%C3%A2teau+aquarium' }
+                ]
+            },
+            'animal-reptiles': {
+                title: 'Reptiles',
+                products: [
+                    { name: 'Terrarium en verre 40x40x40', description: 'Parfait pour petits geckos ou amphibiens.', price: '89,99 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Terrarium' },
+                    { name: 'Lampe UV pour terrarium', description: 'Idéale pour le bien-être et la santé des reptiles.', price: '22,90 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Lampe+UV' },
+                    { name: 'Substrat pour terrarium', description: 'Sac de 5L de substrat naturel pour terrarium.', price: '12,50 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Substrat' },
+                    { name: 'Goutte à goutte pour terrarium', description: 'Système d\'arrosage automatisé pour l\'hydratation.', price: '35,00 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Goutte+%C3%A0+goutte' },
+                    { name: 'Tapis chauffant 10W', description: 'Pour maintenir la température au sol du terrarium.', price: '15,90 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Tapis+chauffant' },
+                    { name: 'Pinces d\'alimentation', description: 'Pince en acier inoxydable pour manipuler les insectes.', price: '8,00 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Pinces' }
+                ]
+            },
+            'jardin-plantes-interieur': {
+                title: 'Plantes d\'intérieur',
+                products: [
+                    { name: 'Monstera Deliciosa', description: 'Plante exotique aux grandes feuilles découpées.', price: '29,90 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Monstera' },
+                    { name: 'Orchidée Phalaenopsis', description: 'Orchidée facile d\'entretien, fleurs élégantes.', price: '19,90 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Orchid%C3%A9e' },
+                    { name: 'Ficus Lyrata', description: 'Figuier lyre, plante d\'intérieur très décorative.', price: '35,00 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Ficus' },
+                    { name: 'Plante araignée (Chlorophytum)', description: 'Plante verte suspendue avec des bébés pousses.', price: '12,50 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Plante+araign%C3%A9e' },
+                    { name: 'Calathea', description: 'Plante tropicale aux motifs de feuilles uniques.', price: '21,00 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Calathea' },
+                    { name: 'Philodendron', description: 'Plante grimpante, idéale pour un intérieur moderne.', price: '17,80 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Philodendron' }
+                ]
+            },
+            'jardin-outils-terreau': {
+                title: 'Outils & Terreau',
+                products: [
+                    { name: 'Kit outils de jardinage', description: 'Pelle, râteau et transplantoir, en acier inoxydable.', price: '24,90 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Outils+jardin' },
+                    { name: 'Sac de terreau universel 50L', description: 'Terreau de qualité, enrichi en nutriments.', price: '12,50 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Terreau' },
+                    { name: 'Sécateur ergonomique', description: 'Lame en acier trempé, idéal pour les rosiers.', price: '18,75 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=S%C3%A9cateur' },
+                    { name: 'Arrosoir design 5L', description: 'En plastique recyclé, coloris variés.', price: '15,90 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Arrosoir' },
+                    { name: 'Gants de jardinage', description: 'Gants de protection anti-coupures et résistants à l\'eau.', price: '8,50 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Gants+jardinage' },
+                    { name: 'Terreau pour plantes vertes', description: 'Sac de 10L, spécialement conçu pour les plantes d\'intérieur.', price: '6,90 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Terreau+plantes+vertes' }
+                ]
+            },
+            'jardin-decoration': {
+                title: 'Décoration de jardin',
+                products: [
+                    { name: 'Statue de Bouddha pour jardin', description: 'Résine résistante aux intempéries, finition pierre.', price: '49,90 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Statue+jardin' },
+                    { name: 'Guirlande lumineuse solaire', description: '20 LED, s\'allume automatiquement à la tombée de la nuit.', price: '14,99 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Guirlande+solaire' },
+                    { name: 'Jardinière en bois de chêne', description: 'Jardinière rectangulaire 80cm, traitement autoclave.', price: '32,00 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Jardini%C3%A8re+bois' },
+                    { name: 'Nichoir à oiseaux', description: 'Maisonnette en bois pour attirer les oiseaux dans votre jardin.', price: '19,90 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Nichoir+%C3%A0+oiseaux' },
+                    { name: 'Éclairage solaire de jardin', description: 'Set de 4 spots solaires pour éclairer allées et massifs.', price: '28,50 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=%C3%89clairage+solaire' },
+                    { name: 'Nain de jardin humoristique', description: 'Nain de jardin en résine, parfait pour une touche de fantaisie.', price: '16,75 €', image: 'https://placehold.co/400x250/dcf7dc/1c521c?text=Nain+de+jardin' }
+                ]
+            }
+        };
+
+        // Modal for sub-categories
+        function showSubCategories(category) {
+            const data = subCategories[category];
+            const modalTitle = document.getElementById('sub-categories-title');
+            const modalContent = document.getElementById('sub-categories-content');
+            const modal = document.getElementById('sub-categories-modal');
+
+            modalTitle.textContent = data.title;
+            let contentHTML = '';
+            data.products.forEach(product => {
+                contentHTML += `
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">${product.name}</h4>
+                            <p class="mt-2 text-sm text-gray-600">${product.description}</p>
+                            <p class="mt-2 text-lg font-semibold text-[#2a8738]">${product.price}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            modalContent.innerHTML = contentHTML;
+            modal.classList.remove('hidden');
+        }
+
+        function hideSubCategories() {
+            const modal = document.getElementById('sub-categories-modal');
+            modal.classList.add('hidden');
+        }
+
+        // Chatbot functionality
+        document.getElementById('open-chat-btn').addEventListener('click', () => {
+            document.getElementById('chat-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('close-chat-btn').addEventListener('click', () => {
+            document.getElementById('chat-modal').classList.add('hidden');
+        });
+
+        document.getElementById('chat-send-btn').addEventListener('click', sendMessage);
+        document.getElementById('chat-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        let chatHistory = [];
+        let isTyping = false;
+
+        async function sendMessage() {
+            if (isTyping) return;
+            const chatInput = document.getElementById('chat-input');
+            const message = chatInput.value.trim();
+            if (message === '') return;
+
+            // Display user message
+            const chatHistoryElement = document.getElementById('chat-history');
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'flex justify-end';
+            userMessageDiv.innerHTML = `<div class="bg-[#2a8738] text-white p-3 rounded-xl max-w-xs">${message}</div>`;
+            chatHistoryElement.appendChild(userMessageDiv);
+            chatHistoryElement.scrollTop = chatHistoryElement.scrollHeight;
+
+            chatHistory.push({
+                role: 'user',
+                parts: [{ text: message }]
+            });
+
+            // Show loading spinner for Gemini
+            isTyping = true;
+            const botMessageDiv = document.createElement('div');
+            botMessageDiv.className = 'flex justify-start';
+            botMessageDiv.innerHTML = `<div class="bg-gray-200 text-gray-800 p-3 rounded-xl max-w-xs">...</div>`;
+            chatHistoryElement.appendChild(botMessageDiv);
+            chatHistoryElement.scrollTop = chatHistoryElement.scrollHeight;
+
+            chatInput.value = '';
+
+            try {
+                const systemPrompt = "Tu es un expert en animalerie et jardinerie pour la boutique JARDIZOO. Tu réponds aux questions des clients de manière amicale et informative, en donnant des conseils utiles sur les soins des animaux, l'entretien des plantes, et les produits disponibles dans un ton concis. Fais référence aux produits du site lorsque c'est pertinent.";
+
+                const payload = {
+                    contents: chatHistory,
+                    tools: [{ "google_search": {} }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                };
+
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                let response;
+                let retries = 0;
+                const maxRetries = 3;
+                while (retries < maxRetries) {
+                    try {
+                        response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (response.status === 429) { // Too Many Requests
+                            const delay = Math.pow(2, retries) * 1000;
+                            retries++;
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            continue;
+                        }
+
+                        if (!response.ok) {
+                            throw new Error(`API call failed with status: ${response.status}`);
+                        }
+
+                        break; // Success!
+                    } catch (error) {
+                        retries++;
+                        if (retries >= maxRetries) throw error;
+                    }
+                }
+
+                if (!response || !response.ok) {
+                    throw new Error("Failed to get a successful response from the API after multiple retries.");
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const aiMessageText = candidate.content.parts[0].text;
+                    botMessageDiv.innerHTML = `<div class="bg-gray-200 text-gray-800 p-3 rounded-xl max-w-xs">${aiMessageText}</div>`;
+                    chatHistory.push({
+                        role: 'model',
+                        parts: [{ text: aiMessageText }]
+                    });
+                } else {
+                    botMessageDiv.innerHTML = `<div class="bg-gray-200 text-gray-800 p-3 rounded-xl max-w-xs">Désolé, je n'ai pas pu générer de réponse pour le moment. Veuillez réessayer.</div>`;
+                    console.error("Gemini API response was malformed.");
+                }
+
+            } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                botMessageDiv.innerHTML = `<div class="bg-gray-200 text-gray-800 p-3 rounded-xl max-w-xs">Oups, une erreur est survenue. Veuillez réessayer plus tard.</div>`;
+            } finally {
+                chatHistoryElement.scrollTop = chatHistoryElement.scrollHeight;
+                isTyping = false;
+            }
+        }
+    </script>
+</body>
+</html>
